@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" role="img" aria-label="Fintech payments platform illustration">
+  <defs>
+    <linearGradient id="c1b" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#EEF2FB"/><stop offset="1" stop-color="#DDE6FB"/></linearGradient>
+    <linearGradient id="c1c" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#13234B"/><stop offset="1" stop-color="#3A5BC7"/></linearGradient>
+  </defs>
+  <rect width="480" height="280" rx="20" fill="url(#c1b)"/>
+  <g filter="drop-shadow(0 8px 16px rgba(19,35,75,.15))">
+    <rect x="80" y="70" width="220" height="140" rx="16" fill="url(#c1c)"/>
+    <circle cx="108" cy="98" r="10" fill="#FFD08A"/>
+    <circle cx="124" cy="98" r="10" fill="#FFB36B" opacity=".85"/>
+    <rect x="100" y="130" width="120" height="8" rx="3" fill="#fff" opacity=".9"/>
+    <rect x="100" y="146" width="160" height="14" rx="4" fill="#fff"/>
+    <rect x="100" y="174" width="80" height="8" rx="3" fill="#A6B7F2"/>
+    <rect x="200" y="174" width="80" height="8" rx="3" fill="#A6B7F2" opacity=".6"/>
+  </g>
+  <g transform="translate(320,90)" filter="drop-shadow(0 6px 14px rgba(19,35,75,.12))">
+    <rect width="120" height="120" rx="14" fill="#fff"/>
+    <polyline points="14,90 38,60 60,80 86,40 106,58" fill="none" stroke="#3A5BC7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="106" cy="58" r="5" fill="#13234B"/>
+    <rect x="14" y="100" width="92" height="6" rx="3" fill="#EEF2FB"/>
+  </g>
+</svg>

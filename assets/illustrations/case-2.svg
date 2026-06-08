@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" role="img" aria-label="Logistics tracking platform illustration">
+  <defs>
+    <linearGradient id="c2b" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#EEF2FB"/><stop offset="1" stop-color="#DDE6FB"/></linearGradient>
+  </defs>
+  <rect width="480" height="280" rx="20" fill="url(#c2b)"/>
+  <!-- map -->
+  <g opacity=".55" stroke="#3A5BC7" stroke-width="1.2" fill="none">
+    <path d="M40 70 C 120 60, 180 110, 260 90 S 420 60, 460 100"/>
+    <path d="M40 130 C 120 120, 180 170, 260 150 S 420 120, 460 160"/>
+    <path d="M40 200 C 120 190, 180 240, 260 220 S 420 190, 460 230"/>
+  </g>
+  <!-- route -->
+  <path d="M90 210 C 160 100, 260 250, 380 80" stroke="#13234B" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+  <g filter="drop-shadow(0 6px 12px rgba(19,35,75,.18))">
+    <circle cx="90" cy="210" r="12" fill="#3A5BC7"/><circle cx="90" cy="210" r="4" fill="#fff"/>
+    <circle cx="380" cy="80" r="14" fill="#13234B"/>
+    <path d="M374 80 l4 4 l8 -8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- truck card -->
+  <g transform="translate(180,140)" filter="drop-shadow(0 8px 16px rgba(19,35,75,.15))">
+    <rect width="140" height="62" rx="12" fill="#fff"/>
+    <rect x="14" y="16" width="36" height="30" rx="6" fill="#13234B"/>
+    <path d="M20 32 h24 M20 38 h16" stroke="#A6B7F2" stroke-width="2" stroke-linecap="round"/>
+    <rect x="58" y="18" width="70" height="8" rx="3" fill="#13234B"/>
+    <rect x="58" y="32" width="50" height="6" rx="3" fill="#6B7A99"/>
+    <rect x="58" y="42" width="34" height="6" rx="3" fill="#3A5BC7"/>
+  </g>
+</svg>

@@ -1,0 +1,95 @@
+<?php
+declare(strict_types=1);
+
+return [
+    // ── Core services ─────────────────────────────────────────────────────────
+    [
+        'id'          => 'custom-software',
+        'icon'        => 'code',
+        'title'       => 'Custom Software Development',
+        'description' => 'Bespoke platforms engineered around your workflows, data and business rules — built to scale with you.',
+        'link'        => '/custom-software-development/',
+        'tags'        => ['software', 'development', 'custom', 'bespoke'],
+    ],
+    [
+        'id'          => 'web-development',
+        'icon'        => 'globe',
+        'title'       => 'Web Development',
+        'description' => 'Responsive, performant and SEO-optimised websites and web applications built by expert web developers.',
+        'link'        => '/web-development-services/',
+        'tags'        => ['web', 'development', 'frontend', 'responsive', 'website'],
+    ],
+    [
+        'id'          => 'ecommerce',
+        'icon'        => 'ecommerce',
+        'title'       => 'E-commerce Development',
+        'description' => 'Custom e-commerce stores and platforms with secure payments, inventory management and conversion-optimised UX.',
+        'link'        => '/ecommerce-development/',
+        'tags'        => ['ecommerce', 'online store', 'woocommerce', 'payments'],
+    ],
+    [
+        'id'          => 'wordpress',
+        'icon'        => 'wordpress',
+        'title'       => 'WordPress Development',
+        'description' => 'Custom WordPress themes, plugins and enterprise WooCommerce solutions built for performance and SEO.',
+        'link'        => '/wordpress-development/',
+        'tags'        => ['wordpress', 'cms', 'woocommerce', 'themes', 'plugins'],
+    ],
+    [
+        'id'          => 'google-analytics',
+        'icon'        => 'analytics',
+        'title'       => 'Google Analytics Services',
+        'description' => 'GA4 setup, migration, custom event tracking, conversion goals and Data Studio dashboards for clear business insights.',
+        'link'        => '/google-analytics-services/',
+        'tags'        => ['google analytics', 'ga4', 'analytics', 'tracking', 'data'],
+    ],
+    [
+        'id'          => 'google-cloud',
+        'icon'        => 'cloud',
+        'title'       => 'Google Cloud Solutions',
+        'description' => 'GCP architecture, Cloud Run, BigQuery, Firebase and Kubernetes deployments designed for scale and cost efficiency.',
+        'link'        => '/google-cloud-solutions/',
+        'tags'        => ['google cloud', 'gcp', 'bigquery', 'firebase', 'kubernetes'],
+    ],
+    // ── Additional services ───────────────────────────────────────────────────
+    [
+        'id'          => 'web-apps',
+        'icon'        => 'browser',
+        'title'       => 'Web Applications',
+        'description' => 'Fast, accessible, secure web apps and dashboards using modern frameworks and proven architecture patterns.',
+        'link'        => '/web-application-development/',
+        'tags'        => ['web', 'application', 'saas', 'dashboard'],
+    ],
+    [
+        'id'          => 'mobile-apps',
+        'icon'        => 'smartphone',
+        'title'       => 'Mobile Apps',
+        'description' => 'Native and cross-platform iOS and Android apps with thoughtful UX and rock-solid offline reliability.',
+        'link'        => '/mobile-app-development/',
+        'tags'        => ['mobile', 'ios', 'android', 'app'],
+    ],
+    [
+        'id'          => 'cloud',
+        'icon'        => 'cloud-aws',
+        'title'       => 'Cloud Solutions (AWS / Azure)',
+        'description' => 'Cloud architecture, migration, infrastructure-as-code and DevOps pipelines on AWS, Azure and beyond.',
+        'link'        => '/cloud-solutions/',
+        'tags'        => ['cloud', 'aws', 'azure', 'devops', 'infrastructure'],
+    ],
+    [
+        'id'          => 'ai',
+        'icon'        => 'cpu',
+        'title'       => 'AI Integration',
+        'description' => 'Embed LLMs, intelligent automation and predictive features into your product with measurable outcomes.',
+        'link'        => '/ai-software-solutions/',
+        'tags'        => ['ai', 'ml', 'llm', 'automation'],
+    ],
+    [
+        'id'          => 'legacy',
+        'icon'        => 'refresh',
+        'title'       => 'Legacy Modernization',
+        'description' => 'Re-platform aging systems into modular, maintainable, cloud-native architectures without business disruption.',
+        'link'        => '/legacy-software-modernization/',
+        'tags'        => ['legacy', 'modernization', 'migration', 'cloud-native'],
+    ],
+];

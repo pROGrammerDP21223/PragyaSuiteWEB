@@ -1,0 +1,90 @@
+﻿# ── Pragyasuite — Production .htaccess ────────────────────────────────────────
+
+Options -Indexes -MultiViews
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # ── Enforce HTTPS ────────────────────────────────────────────────────────────
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # ── Canonicalise www → non-www ───────────────────────────────────────────────
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # Enforce trailing slash on directories (skip root, files, and special endpoints)
+  RewriteCond %{REQUEST_URI} !^/$
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !\.(xml|txt|php|ico|css|js|jpg|jpeg|png|svg|webp|woff2?)$
+  RewriteCond %{REQUEST_URI} !(.*)/$
+  RewriteRule ^(.*[^/])$ /$1/ [R=301,L]
+
+  # Serve existing files / directories as-is
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Special endpoints
+  RewriteRule ^sitemap\.xml$ sitemap.php [L,QSA]
+  RewriteRule ^robots\.txt$  robots.php  [L,QSA]
+
+  # Route everything else through index.php
+  RewriteRule ^ index.php [L]
+</IfModule>
+
+# ── Security headers ──────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options  "nosniff"
+  Header always set X-Frame-Options         "SAMEORIGIN"
+  Header always set Referrer-Policy         "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy      "camera=(), microphone=(), geolocation=()"
+  Header always set X-XSS-Protection        "1; mode=block"
+  # HSTS — tells browsers to always use HTTPS for 1 year (add includeSubDomains if applicable)
+  Header always set Strict-Transport-Security "max-age=31536000; preload"
+  # Basic CSP — tighten further once you know your full asset origins
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.clarity.ms https://www.google.com/recaptcha/; frame-src https://www.google.com https://maps.google.com; frame-ancestors 'none';"
+  # Remove server fingerprint
+  Header unset X-Powered-By
+  Header unset Server
+</IfModule>
+
+# ── Cache static assets ───────────────────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp              "access plus 1 year"
+  ExpiresByType image/jpeg              "access plus 1 year"
+  ExpiresByType image/png               "access plus 1 year"
+  ExpiresByType image/svg+xml           "access plus 1 year"
+  ExpiresByType image/x-icon            "access plus 1 year"
+  ExpiresByType text/css                "access plus 1 month"
+  ExpiresByType application/javascript  "access plus 1 month"
+  ExpiresByType font/woff2              "access plus 1 year"
+</IfModule>
+
+# ── Gzip compression ──────────────────────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml font/woff2
+</IfModule>
+
+# ── Protect sensitive files & directories ────────────────────────────────────
+<FilesMatch "\.(git|env|lock|md|sh|sql)$">
+  Require all denied
+</FilesMatch>
+
+<FilesMatch "^(package\.json|composer\.json|package-lock\.json|.*\.zip)$">
+  Require all denied
+</FilesMatch>
+
+# Block .git directory, .lovable, and other hidden directories
+<DirectoryMatch "^(.*/)?(\.(git|svn|hg|env|lovable)|vendor|node_modules)(/)$">
+  Require all denied
+</DirectoryMatch>
+
+# Block direct access to PHP source directories
+<DirectoryMatch "^(.*/)?\.git(/.*)?$">
+  Require all denied
+</DirectoryMatch>
